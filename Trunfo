@@ -1,0 +1,63 @@
+#include <iostream>
+#include <string>
+#include <map>
+
+// 1. Estrutura da Carta (O Coração do Jogo)
+struct Carta {
+    std::string nome;
+    int forca;
+    int velocidade;
+    int inteligencia;
+};
+
+// Função para exibir os atributos de uma carta
+void mostrarCarta(const Carta& c) {
+    std::cout << "  > Nome: " << c.nome << std::endl;
+    std::cout << "  > 1 - Força: " << c.forca << std::endl;
+    std::cout << "  > 2 - Velocidade: " << c.velocidade << std::endl;
+    std::cout << "  > 3 - Inteligência: " << c.inteligencia << std::endl;
+}
+
+int main() {
+    // 2. Inicialização de Duas Cartas (Representando 2 Jogadores)
+    Carta heroi1 = {"Capitão Poder", 95, 70, 60};
+    Carta heroi2 = {"Velocista Azul", 60, 98, 75};
+
+    int escolhaAtributo;
+
+    std::cout << "🃏 **SUPER TRUNFO** 🃏" << std::endl;
+    std::cout << "---" << std::endl;
+
+    // 3. Jogador 1 (Você) vê sua carta e escolhe o atributo
+    std::cout << "Sua Carta (Jogador 1):" << std::endl;
+    mostrarCarta(heroi1);
+
+    std::cout << "\nQual atributo você escolhe para a comparação (1, 2 ou 3)? ";
+    std::cin >> escolhaAtributo;
+
+    std::cout << "\n---" << std::endl;
+    std::cout << "Carta do Oponente (Jogador 2):" << std::endl;
+    mostrarCarta(heroi2);
+    std::cout << "---" << std::endl;
+
+    int valor1 = 0; // Valor do Jogador 1 no atributo escolhido
+    int valor2 = 0; // Valor do Jogador 2 no atributo escolhido
+    std::string nomeAtributo = "";
+
+    // 4. Lógica de Comparação Simples (O Desafio Principal)
+    if (escolhaAtributo == 1) {
+        valor1 = heroi1.forca;
+        valor2 = heroi2.forca;
+        nomeAtributo = "FORÇA";
+    } else if (escolhaAtributo == 2) {
+        valor1 = heroi1.velocidade;
+        valor2 = heroi2.velocidade;
+        nomeAtributo = "VELOCIDADE";
+    } else if (escolhaAtributo == 3) {
+        valor1 = heroi1.inteligencia;
+        valor2 = heroi2.inteligencia;
+        nomeAtributo = "INTELIGÊNCIA";
+    } else {
+        std::cout << "Escolha inválida! O Jogo acabou em empate técnico." << std::endl;
+        return 0;
+    }
